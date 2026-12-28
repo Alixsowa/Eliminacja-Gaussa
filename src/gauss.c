@@ -40,6 +40,16 @@ int eliminate(Matrix *mat, Matrix *b)
         }
     }
 	}
+	for (int i = 0; i < mat->r; i++)
+	{
+    	for (int j = 0; j < mat->c; j++)
+   		{
+       		mat->data[i][j] = ab->data[i][j];
+    	}
+
+    	b->data[i][0] = ab->data[i][mat->c];
+	}
+	freeMatrix(ab);
 	return 0;
 }
 
