@@ -20,34 +20,25 @@ int eliminate(Matrix *mat, Matrix *b)
 	}
 	for(int k=0;k<mat->c;k++)
 	{
-	int i = k;
+	for (int k = 0; k < mat->c; k++)
+    {
+        if (ab->data[k][k] == 0)
+        {
+            return 1;
+        }
 
-	while (i < ab->r && ab->data[i][k] == 0) 
-	{
-    	i++;
-	}
-	if (i == ab->r) 
-	{
-    	return 1;
-	}
-	else 
-	{
-    	for (int j = 0; j < ab->c; j++) 
-		{
-    		double temp = ab->data[k][j];
-    		ab->data[k][j] = ab->data[i][j];
-    		ab->data[i][j] = temp;
-		}
-		double l;
-		for(int m=k+1;m<ab->r;m++)
-		{
-			l=ab->data[m][k]/ab->data[k][k];
-			for(int j=0;j<ab->c;j++)
-			{
-				ab->data[m][j]=ab->data[m][j]-l*ab->data[k][j];
-			}
-		}
-	}
+        double l;
+
+        for (int m = k + 1; m < ab->r; m++)
+        {
+            l = ab->data[m][k] / ab->data[k][k];
+
+            for (int j = 0; j < ab->c; j++)
+            {
+                ab->data[m][j] = ab->data[m][j] - l * ab->data[k][j];
+            }
+        }
+    }
 	}
 	return 0;
 }
