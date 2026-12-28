@@ -5,15 +5,11 @@
  * Zwraca 2 - błąd nieprawidłowych rozmiarów macierzy
  */
 int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
-	/**
-	 * Tutaj należy umieścić właściwą implemntację.
-	 */
-
-	/* To ponizej jest przepisaniem b do x. Nalezy to poprawic! */
 
 	double temp;
-	if(mat->r != mat->c || x->r != mat->c || b->r != mat->r)
+	if(mat->r != mat->c || x->r != mat->c || b->r != mat->r || x->c != 1 || b->c != 1)
 		return 2;
+
 	else{
 		for (int i = x->r-1; i >= 0; i--) {
 			temp = 0;
